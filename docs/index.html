@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi Workshop: Membangun Chatbot WhatsApp dengan Antigravity CLI</title>
+  <meta name="description" content="Modul panduan praktis dan interaktif untuk materi workshop pembuatan WhatsApp chatbot sekolah menggunakan Google Antigravity CLI (agy) dan teknik prompting agentic.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="top-header">
+    <div class="logo-section">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 22h20L12 2zm0 3.99L19.53 19H4.47L12 5.99zM11 11h2v4h-2v-4zm0 5h2v2h-2v-2z"/>
+      </svg>
+      <h1>Workshop Antigravity CLI</h1>
+    </div>
+    <div class="header-controls">
+      <a href="../" target="_blank" style="font-size: 0.9rem; font-weight: 500;">Buka Bot Directory</a>
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark mode">
+        <!-- SVG Icon dynamically injected via JS -->
+      </button>
+    </div>
+  </header>
+
+  <div class="app-container">
+    
+    <!-- Left Navigation Sidebar -->
+    <nav class="nav-sidebar" aria-label="Steps Navigation">
+      <h2 class="sidebar-title">Modul Workshop</h2>
+      <ul class="steps-list">
+        <li class="step-nav-item active">
+          <a href="#intro" class="step-nav-link">
+            <span class="step-number">01</span>
+            <span class="step-text">Pendahuluan</span>
+          </a>
+        </li>
+        <li class="step-nav-item">
+          <a href="#workspace" class="step-nav-link">
+            <span class="step-number">02</span>
+            <span class="step-text">Persiapan Folder</span>
+          </a>
+        </li>
+        <li class="step-nav-item">
+          <a href="#prompt-init" class="step-nav-link">
+            <span class="step-number">03</span>
+            <span class="step-text">Prompt: Inisialisasi</span>
+          </a>
+        </li>
+        <li class="step-nav-item">
+          <a href="#prompt-env" class="step-nav-link">
+            <span class="step-number">04</span>
+            <span class="step-text">Prompt: Konfigurasi</span>
+          </a>
+        </li>
+        <li class="step-nav-item">
+          <a href="#prompt-helpers" class="step-nav-link">
+            <span class="step-number">05</span>
+            <span class="step-text">Prompt: PDF & Utils</span>
+          </a>
+        </li>
+        <li class="step-nav-item">
+          <a href="#prompt-wa" class="step-nav-link">
+            <span class="step-number">06</span>
+            <span class="step-text">Prompt: WhatsApp Client</span>
+          </a>
+        </li>
+        <li class="step-nav-item">
+          <a href="#prompt-ai" class="step-nav-link">
+            <span class="step-number">07</span>
+            <span class="step-text">Prompt: Integrasi AI</span>
+          </a>
+        </li>
+        <li class="step-nav-item">
+          <a href="#troubleshooting" class="step-nav-link">
+            <span class="step-number">08</span>
+            <span class="step-text">Troubleshooting</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content-section">
+      
+      <!-- Introduction -->
+      <section id="intro">
+        <div class="badge">Modul Workshop</div>
+        <h1>Membangun Chatbot WhatsApp dengan Antigravity CLI</h1>
+        <p class="lead" style="font-size: 1.2rem; font-family: var(--font-serif); font-style: italic; color: var(--text-secondary); margin-bottom: 2rem;">
+          Belajar membangun agen AI chatbot tangguh secara kolaboratif menggunakan Google Antigravity CLI (agy) dan teknik rekayasa prompt (prompt engineering).
+        </p>
+        
+        <!-- Hero Banner Image -->
+        <img src="workshop_hero.jpg" alt="AI Coding Workshop Banner" style="width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow);">
+        
+        <p>
+          Selamat datang di materi workshop praktis! Pada sesi ini, kita tidak akan menulis kode secara manual baris demi baris. Sebagai gantinya, kita akan berperan sebagai <strong>AI Pilot/Architect</strong> yang memberikan instruksi (prompt) ke asisten AI di dalam **Antigravity CLI (<code>agy</code>)** untuk menuliskan, memperbaiki, dan menguji seluruh sistem chatbot kita.
+        </p>
+        
+        <!-- Architecture Diagram Sub-section -->
+        <h3 style="margin-top: 2rem;">Arsitektur Aliran Data Chatbot</h3>
+        <p>
+          Sebelum kita masuk ke penulisan prompt, mari kita pahami bagaimana sistem chatbot ini bekerja secara keseluruhan dari pengiriman pesan hingga pembalasan otomatis menggunakan AI:
+        </p>
+        <img src="bot_architecture.jpg" alt="WhatsApp AI Chatbot Architecture Diagram" style="width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow);">
+        
+        <div class="callout info">
+          <p><strong>Apa itu Antigravity CLI (<code>agy</code>)?</strong>
+          <br>Antigravity CLI adalah interface terminal ringan yang menghubungkan lingkungan kerja lokal (workspace) Anda dengan AI Gemini Google. Agen ini memiliki akses ke alat baca/tulis file lokal dan eksekusi perintah terminal untuk membantu Anda menulis dan men-debug kode secara instan.</p>
+        </div>
+      </section>
+
+      <!-- Step 1: Workspace & CLI Setup -->
+      <section id="workspace">
+        <h2>01. Persiapan Folder & Menjalankan Antigravity CLI</h2>
+        <p>
+          Sebelum memulai prompting, pastikan folder proyek Anda sudah siap dan file database PDF sudah diletakkan di tempatnya.
+        </p>
+        
+        <h3>Langkah Langkah Persiapan:</h3>
+        <ol>
+          <li>Buat folder baru bernama <code>wa-bot</code> di komputer Anda.</li>
+          <li>Buat subfolder bernama <code>data/</code> di dalamnya, lalu letakkan dokumen sekolah berformat PDF Anda dan beri nama <code>sekolah.pdf</code>.</li>
+          <li>Buka terminal Anda di lokasi folder <code>wa-bot</code> tersebut.</li>
+          <li>Jalankan perintah Antigravity CLI:
+            <pre><code>agy</code></pre>
+          </li>
+          <li><em>(Pertama kali menjalankan)</em> Tekan <strong>Enter</strong> untuk membuka browser, lakukan login dengan akun Google Anda, lalu salin kode autentikasi yang diberikan kembali ke terminal Anda.</li>
+        </ol>
+        
+        <p>Setelah terhubung, Anda akan masuk ke dalam sesi interaktif terminal Antigravity. Sekarang kita siap memberikan perintah prompt pertama kita!</p>
+      </section>
+
+      <!-- Step 2: Prompt Init -->
+      <section id="prompt-init">
+        <h2>02. Prompt: Inisialisasi Struktur Proyek</h2>
+        <p>
+          Kita akan menginstruksikan agen AI Antigravity untuk membuat proyek Node.js dengan ES Module dan menginstal semua library pendukung chatbot kita.
+        </p>
+
+        <div class="card">
+          <div class="badge">Salin Prompt Ini ke agy</div>
+          <p style="font-family: var(--font-serif); font-size: 1.1rem; color: var(--text-primary); background-color: var(--bg-primary); padding: 1rem; border-left: 3px solid var(--accent); border-radius: 4px;">
+            "Inisialisasi proyek Node.js baru di direktori ini menggunakan format ES Module (type: module). Buat file package.json dengan script start untuk menjalankan node src/index.js. Pasang dependencies: @whiskeysockets/baileys, dotenv, pdf-parse, pino, dan qrcode-terminal."
+          </p>
+        </div>
+
+        <h3>Apa yang akan dilakukan Antigravity?</h3>
+        <ul>
+          <li>Membuat file <code>package.json</code> dengan konfigurasi <code>"type": "module"</code>.</li>
+          <li>Menjalankan perintah terminal <code>npm install ...</code> secara otomatis di latar belakang.</li>
+          <li>Memastikan semua dependensi terpasang tanpa ada error versi.</li>
+        </ul>
+      </section>
+
+      <!-- Step 3: Prompt Env -->
+      <section id="prompt-env">
+        <h2>03. Prompt: File Lingkungan (.env) & Config</h2>
+        <p>
+          Kita perlu menyimpan API key secara rahasia dan mengimpor file tersebut secara aman menggunakan file konfigurasi.
+        </p>
+
+        <div class="card">
+          <div class="badge">Salin Prompt Ini ke agy</div>
+          <p style="font-family: var(--font-serif); font-size: 1.1rem; color: var(--text-primary); background-color: var(--bg-primary); padding: 1rem; border-left: 3px solid var(--accent); border-radius: 4px;">
+            "Buat file .env di root direktori untuk menyimpan konfigurasi API AI (menggunakan Groq API dengan API key kosong sebagai placeholder, model llama-3.3-70b-versatile) dan opsi WhatsApp (ALLOW_GROUP=false, PREFIX='', MAX_MESSAGE_LENGTH=1000). Kemudian, buat file src/config.js untuk membaca dan mengekspor variabel-variabel lingkungan tersebut dengan dotenv."
+          </p>
+        </div>
+
+        <div class="callout info">
+          <p><strong>Tips Pengisian API Key:</strong> Setelah file <code>.env</code> dibuat oleh Antigravity, Anda bisa membuka file tersebut dan memasukkan API Key Groq Anda di baris <code>AI_API_KEY=gsk_xxx...</code>.</p>
+        </div>
+      </section>
+
+      <!-- Step 4: Prompt Helpers -->
+      <section id="prompt-helpers">
+        <h2>04. Prompt: Pembaca PDF & Helper Ekstraksi Pesan</h2>
+        <p>
+          Di sini kita akan membuat logika untuk membaca isi file PDF dan mengekstrak pesan masuk dari WhatsApp secara akurat.
+        </p>
+
+        <div class="card">
+          <div class="badge">Salin Prompt Ini ke agy</div>
+          <p style="font-family: var(--font-serif); font-size: 1.1rem; color: var(--text-primary); background-color: var(--bg-primary); padding: 1rem; border-left: 3px solid var(--accent); border-radius: 4px;">
+            "Buat file src/pdf.js yang menggunakan library pdf-parse untuk membaca teks dari data/sekolah.pdf ke memori (loadPdf) dan fungsi getter untuk teksnya. Kemudian, buat src/utils.js yang berisi fungsi retry dan helper getMessageText(message). PENTING: Pada getMessageText, pastikan untuk memeriksa apakah parameter memiliki properti message.message terlebih dahulu sebelum mengekstrak conversation/extendedTextMessage, guna menghindari teks pesan selalu terdeteksi kosong!"
+          </p>
+        </div>
+
+        <div class="callout">
+          <p><strong>Analisis Mengapa Langkah Ini Penting:</strong>
+          <br>Jika kita tidak membongkar pembungkus pesan terluar dari objek event Baileys (<code>message.message</code>), fungsi getMessageText akan salah membaca objek envelope dan selalu mengembalikan string kosong, menyebabkan bot mengabaikan semua pesan masuk.</p>
+        </div>
+      </section>
+
+      <!-- Step 5: Prompt WA Client -->
+      <section id="prompt-wa">
+        <h2>05. Prompt: Pembuatan WhatsApp Client & Koneksi</h2>
+        <p>
+          Kita akan membuat client WhatsApp Baileys yang dinamis, menangani generasi QR Code di terminal, dan memantau status koneksi.
+        </p>
+
+        <div class="card">
+          <div class="badge">Salin Prompt Ini ke agy</div>
+          <p style="font-family: var(--font-serif); font-size: 1.1rem; color: var(--text-primary); background-color: var(--bg-primary); padding: 1rem; border-left: 3px solid var(--accent); border-radius: 4px;">
+            "Buat file src/whatsapp.js menggunakan import ESM named exports langsung dari @whiskeysockets/baileys. Implementasikan connectToWhatsApp() yang menyimpan auth di folder 'auth' dengan useMultiFileAuthState. PENTING: Panggil fetchLatestBaileysVersion() secara dinamis di awal koneksi dan gunakan versi tersebut pada makeWASocket agar terhindar dari pemblokiran koneksi (error status code 405) oleh WhatsApp. Tampilkan QR Code di terminal menggunakan qrcode-terminal saat event connection.update memancarkan qr, dan dengarkan event messages.upsert untuk membalas chat."
+          </p>
+        </div>
+      </section>
+
+      <!-- Step 6: Prompt AI Integration -->
+      <section id="prompt-ai">
+        <h2>06. Prompt: Integrasi Kecerdasan Buatan (Groq/OpenAI)</h2>
+        <p>
+          Langkah terakhir adalah mengintegrasikan API model bahasa (LLM) untuk membaca database PDF sekolah dan membalas pertanyaan secara tepat sesuai dokumen.
+        </p>
+
+        <div class="card">
+          <div class="badge">Salin Prompt Ini ke agy</div>
+          <p style="font-family: var(--font-serif); font-size: 1.1rem; color: var(--text-primary); background-color: var(--bg-primary); padding: 1rem; border-left: 3px solid var(--accent); border-radius: 4px;">
+            "Buat file src/ai.js untuk mengirimkan pertanyaan pengguna ke API AI dengan format OpenAI-compatible. Berikan System Prompt yang menetapkan bot sebagai chatbot resmi sekolah yang hanya boleh menjawab berdasarkan teks PDF yang dilampirkan. Gunakan model AI dari config, berikan temperature=0.2 (low temperature) untuk meminimalkan halusinasi, dan pastikan jika info tidak ada di PDF, bot merespon dengan template penolakan ramah."
+          </p>
+        </div>
+
+        <!-- Prompt Builder Interactive Widget -->
+        <div class="prompt-builder" id="prompt-generator-widget">
+          <h3>Prompt Generator Asisten AI (Latihan)</h3>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
+            Cobalah ubah parameter di bawah ini untuk melihat bagaimana System Prompt chatbot sekolah dihasilkan secara dinamis untuk modul workshop.
+          </p>
+          <div class="form-group">
+            <label for="school-name">Nama Sekolah / Institusi</label>
+            <input type="text" id="school-name" class="form-control" placeholder="Contoh: SMK Merdeka Bandung">
+          </div>
+          <div class="form-group">
+            <label for="bot-tone">Gaya / Nada Bicara Bot</label>
+            <select id="bot-tone" class="form-control">
+              <option value="polite">Sopan & Ramah</option>
+              <option value="casual">Santai & Bersahabat</option>
+              <option value="formal">Profesional & Baku</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="extra-rules">Aturan Tambahan (Satu per baris)</label>
+            <textarea id="extra-rules" class="form-control" rows="3" placeholder="Contoh:&#10;Gunakan sapaan Kak di awal pesan&#10;Sisipkan tautan pendaftaran jika ditanya cara daftar"></textarea>
+          </div>
+          <button id="generate-prompt-btn" class="btn-primary">Buat Prompt</button>
+          
+          <div class="output-box" id="prompt-output">// Hasil System Prompt akan muncul di sini...</div>
+          <button id="copy-prompt-btn" class="btn-primary" style="display: none; margin-top: 0.5rem; background-color: var(--text-secondary);">Salin Prompt</button>
+        </div>
+      </section>
+
+      <!-- Troubleshooting -->
+      <section id="troubleshooting">
+        <h2>07. Troubleshooting & Error Handling di Workshop</h2>
+        <p>
+          Sebagai bagian dari workshop, peserta wajib dibekali kemampuan membaca pesan error di terminal. Berikut adalah panduan penanganan masalah yang interaktif.
+        </p>
+
+        <!-- Interactive Troubleshooting Widget -->
+        <div class="card" id="troubleshooting-assistant">
+          <h3>Asisten Penyelesai Masalah Workshop</h3>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
+            Pilih kendala/error yang sering dialami oleh peserta workshop saat menjalankan bot.
+          </p>
+          <div class="form-group">
+            <label for="select-issue">Pilih Kasus Error</label>
+            <select id="select-issue" class="form-control">
+              <option value="">-- Pilih Kasus --</option>
+              <option value="405">Error 405: Connection Failure (Outdated Version)</option>
+              <option value="440">Error 440: Stream Conflict (Dua proses aktif)</option>
+              <option value="not-function">Error: useMultiFileAuthState is not a function</option>
+              <option value="empty-text">Pesan Masuk tapi Teks Kosong (Extraction Bug)</option>
+            </select>
+          </div>
+          
+          <div id="troubleshoot-result" style="margin-top: 1.5rem; min-height: 100px;">
+            <p class="text-secondary" style="font-style: italic;">Pilih kendala di atas untuk melihat solusi langkah demi langkah.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Right Sidebar - Widgets -->
+    <aside class="widgets-sidebar" aria-label="Quick Navigation">
+      <div class="card">
+        <h3>Daftar Isi Sesi</h3>
+        <ul class="toc-list">
+          <li class="toc-item"><a href="#intro" class="toc-link">Pendahuluan</a></li>
+          <li class="toc-item"><a href="#workspace" class="toc-link">01. Persiapan Folder</a></li>
+          <li class="toc-item"><a href="#prompt-init" class="toc-link">02. Prompt: Inisialisasi</a></li>
+          <li class="toc-item"><a href="#prompt-env" class="toc-link">03. Prompt: Env & Config</a></li>
+          <li class="toc-item"><a href="#prompt-helpers" class="toc-link">04. Prompt: PDF & Helper</a></li>
+          <li class="toc-item"><a href="#prompt-wa" class="toc-link">05. Prompt: WA Client</a></li>
+          <li class="toc-item"><a href="#prompt-ai" class="toc-link">06. Prompt: Integrasi AI</a></li>
+          <li class="toc-item"><a href="#troubleshooting" class="toc-link">07. Troubleshooting</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Kunci Sukses AI Coding</h3>
+        <p style="font-size: 0.85rem; color: var(--text-secondary);">
+          Gunakan prompt yang spesifik, berikan instruksi batasan (constraints), dan selalu lakukan validasi input-output di terminal lokal.
+        </p>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
