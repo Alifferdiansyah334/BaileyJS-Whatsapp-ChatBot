@@ -31,10 +31,6 @@ export const logger = {
     console.error(`[API ERROR] [${new Date().toISOString()}] ${errorMsg}`);
   },
   
-  logSentMessage: (sender, text) => {
-    console.log(`[SENT] To: ${sender} | Text: "${text}"`);
-  },
-
   logWaError: (error) => {
     const errorMsg = error instanceof Error ? error.stack || error.message : JSON.stringify(error);
     console.error(`[WHATSAPP ERROR] [${new Date().toISOString()}] ${errorMsg}`);
